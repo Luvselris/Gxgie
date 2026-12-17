@@ -517,8 +517,9 @@ line : @632wdjwj</div>
     const DB_REVIEWS = "gxgie_reviews";
     const DB_HIGHLIGHTS = "gxgie_highlights";
 
-    const DEFAULT_PROFILE_URL = "https://file.garden/asG8Gt-rqWIpi3II/%E0%B9%84%E0%B8%A1%E0%B9%88%E0%B8%A1%E0%B8%B5%E0%B8%8A%E0%B8%B7%E0%B9%88%E0%B8%AD%2055_20261119201642.jpeg";
-    const OLD_PROFILE_URL = "https://file.garden/asG8Gt-rqWIpi3II/IMG_7602.png";
+    const DEFAULT_BANNER_URL = "https://files.catbox.moe/vukv4q.png";
+    const DEFAULT_PROFILE_URL = "https://files.catbox.moe/y309if.jpeg";
+    const DEFAULT_BIO_TEXT = "Credit, plus one here \nthanks for your support \nline : @632wdjwj";
 
     let selectedRating = 5;
     let highlightsMap = {};
@@ -548,17 +549,14 @@ line : @632wdjwj</div>
         const cleanName = d.shopName.replace(/♡/g, '').trim();
         document.getElementById('reviewFormTitle').textContent = `review ${cleanName} ♡`;
       }
-      if (d.shopBio !== undefined) document.getElementById('shopBioText').textContent = d.shopBio;
+      document.getElementById('shopBioText').textContent =
+        (typeof d.shopBio === "string" && d.shopBio.trim()) ? d.shopBio : DEFAULT_BIO_TEXT;
 
-      const bannerSrc = m.bannerImg || d.bannerImg;
-      if (bannerSrc) document.getElementById('bannerImg').src = bannerSrc;
+      const bannerSrc = m.bannerImg || d.bannerImg || DEFAULT_BANNER_URL;
+      document.getElementById('bannerImg').src = bannerSrc;
 
-      const profileSrc = m.profileImg || d.profileImg;
-      if (profileSrc && profileSrc !== OLD_PROFILE_URL) {
-        document.getElementById('profileImg').src = profileSrc;
-      } else {
-        document.getElementById('profileImg').src = DEFAULT_PROFILE_URL;
-      }
+      const profileSrc = m.profileImg || d.profileImg || DEFAULT_PROFILE_URL;
+      document.getElementById('profileImg').src = profileSrc;
 
       if (d.musicUrl && music.src !== d.musicUrl) music.src = d.musicUrl;
     }
