@@ -275,7 +275,6 @@
       <button type="button" class="tab-btn" onclick="switchTab('account', this)">4. บัญชี ♡</button>
     </div>
 
-    <!-- แท็บ 1: ข้อมูลร้าน -->
     <div class="tab-content active" id="tab-general">
       <div class="card">
         <div class="title">แก้ไขโปรไฟล์หน้าร้าน ♡</div>
@@ -293,7 +292,7 @@
           <div class="file-picker-box" onclick="document.getElementById('bannerFileInput').click()">
             <div class="file-picker-title">กดเลือกรูปแบนเนอร์จากในเครื่อง ♡</div>
             <div class="file-picker-sub">ปรับขนาดอัตโนมัติเฉพาะรูปใหญ่เกินลิมิตฐานข้อมูล</div>
-            <img id="previewBanner" class="preview-single-img" src="https://file.garden/asG8Gt-rqWIpi3II/IMG_7602.png" alt="Banner">
+            <img id="previewBanner" class="preview-single-img" src="https://files.catbox.moe/vukv4q.png" alt="Banner">
           </div>
           <input type="file" id="bannerFileInput" accept="image/*" style="display:none;" onchange="handleSingleImagePick(event, 'banner')">
         </div>
@@ -303,7 +302,7 @@
           <div class="file-picker-box" onclick="document.getElementById('profileFileInput').click()">
             <div class="file-picker-title">กดเลือกรูปโปรไฟล์จากในเครื่อง ♡</div>
             <div class="file-picker-sub">ปรับขนาดอัตโนมัติเฉพาะรูปใหญ่เกินลิมิตฐานข้อมูล</div>
-            <img id="previewProfile" class="preview-avatar-img" src="https://file.garden/asG8Gt-rqWIpi3II/%E0%B9%84%E0%B8%A1%E0%B9%88%E0%B8%A1%E0%B8%B5%E0%B8%8A%E0%B8%B7%E0%B9%88%E0%B8%AD%2055_20261119201642.jpeg" alt="Profile">
+            <img id="previewProfile" class="preview-avatar-img" src="https://files.catbox.moe/y309if.jpeg" alt="Profile">
           </div>
           <input type="file" id="profileFileInput" accept="image/*" style="display:none;" onchange="handleSingleImagePick(event, 'profile')">
         </div>
@@ -316,7 +315,6 @@
       </div>
     </div>
 
-    <!-- แท็บ 2: ไฮไลท์ -->
     <div class="tab-content" id="tab-highlights">
       <div class="card">
         <div class="title">เพิ่มหมวดหมู่ไฮไลท์ใหม่ ♡</div>
@@ -355,7 +353,6 @@
       </div>
     </div>
 
-    <!-- แท็บ 3: จัดการรีวิว -->
     <div class="tab-content" id="tab-reviews">
       <div class="card">
         <div class="title">จัดการรีวิวลูกค้าทั้งหมด ♡</div>
@@ -365,7 +362,6 @@
       </div>
     </div>
 
-    <!-- แท็บ 4: บัญชีแอดมิน -->
     <div class="tab-content" id="tab-account">
       <div class="card">
         <div class="title">ตั้งค่าบัญชีเข้าสู่ระบบ ♡</div>
@@ -403,11 +399,11 @@
   const DB_REVIEWS = "gxgie_reviews";
   const DB_HIGHLIGHTS = "gxgie_highlights";
 
-  // จำกัดขนาดต่อ 1 ฟิลด์รูปภาพใน Firestore ให้ต่ำกว่า 1,048,487 bytes อย่างปลอดภัย
   const MAX_SAFE_IMAGE_BYTES = 720000;
 
-  const DEFAULT_BANNER_URL = "https://file.garden/asG8Gt-rqWIpi3II/IMG_7602.png";
-  const DEFAULT_PROFILE_URL = "https://file.garden/asG8Gt-rqWIpi3II/%E0%B9%84%E0%B8%A1%E0%B9%88%E0%B8%A1%E0%B8%B5%E0%B8%8A%E0%B8%B7%E0%B9%88%E0%B8%AD%2055_20261119201642.jpeg";
+  const DEFAULT_BANNER_URL = "https://files.catbox.moe/vukv4q.png";
+  const DEFAULT_PROFILE_URL = "https://files.catbox.moe/y309if.jpeg";
+  const DEFAULT_BIO_TEXT = "Credit, plus one here \nthanks for your support \nline : @632wdjwj";
 
   let currentAdminEmail = "minasukikub@gmail.com";
   let currentAdminPass = "creditgxgie00469";
@@ -450,7 +446,6 @@
     return canvas.toDataURL(mimeType || "image/jpeg", quality);
   }
 
-  // ใช้ไฟล์ต้นฉบับเมื่อขนาดเล็กกว่าลิมิต และบีบอัดไล่สเต็ปอัตโนมัติเมื่อไฟล์ใหญ่เกินลิมิต Firestore
   async function prepareImageForFirestore(file, preferredMaxSide) {
     const rawDataUrl = await readFileAsDataUrl(file);
     if (new Blob([rawDataUrl]).size <= MAX_SAFE_IMAGE_BYTES) {
@@ -522,17 +517,16 @@
     const m = mediaDoc.exists ? mediaDoc.data() : {};
 
     document.getElementById('cfgShopName').value = d.shopName || "Gxgie";
-    document.getElementById('cfgShopBio').value = d.shopBio || "Credit, plus one here \nthanks for your support \nline : @632wdjwj";
+    document.getElementById('cfgShopBio').value = (typeof d.shopBio === "string" && d.shopBio.trim()) ? d.shopBio : DEFAULT_BIO_TEXT;
     document.getElementById('cfgMusic').value = d.musicUrl || "https://file.garden/asG8Gt-rqWIpi3II/Cocktail%20%E0%B8%87%E0%B8%B2%E0%B8%99%E0%B9%80%E0%B8%95%E0%B9%89%E0%B8%99%E0%B8%A3%E0%B8%B3%E0%B9%83%E0%B8%99%E0%B8%84%E0%B8%B7%E0%B8%99%E0%B8%9E%E0%B8%A3%E0%B8%B0%E0%B8%88%E0%B8%B1%E0%B8%99%E0%B8%97%E0%B8%A3%E0%B9%8C%E0%B9%80%E0%B8%95%E0%B9%87%E0%B8%A1%E0%B8%94%E0%B8%A7%E0%B8%87.mp3";
 
-    const curBanner = m.bannerImg || d.bannerImg || DEFAULT_BANNER_URL;
-    const rawProfile = m.profileImg || d.profileImg;
-    const curProfile = (rawProfile && rawProfile !== DEFAULT_BANNER_URL) ? rawProfile : DEFAULT_PROFILE_URL;
+    const curBanner = DEFAULT_BANNER_URL;
+    const curProfile = DEFAULT_PROFILE_URL;
 
     pickedBannerDataUrl = curBanner;
     pickedProfileDataUrl = curProfile;
-    document.getElementById('previewBanner').src = curBanner;
-    document.getElementById('previewProfile').src = curProfile;
+    document.getElementById('previewBanner').src = m.bannerImg || d.bannerImg || curBanner;
+    document.getElementById('previewProfile').src = m.profileImg || d.profileImg || curProfile;
 
     document.getElementById('editAdminEmail').value = currentAdminEmail;
 
@@ -581,7 +575,6 @@
         updatedAt: firebase.firestore.FieldValue.serverTimestamp()
       };
 
-      // เก็บลง config ด้วยเฉพาะเมื่อขนาดไม่เกินลิมิต เพื่อไม่ให้เอกสารหลักเต็ม
       if (new Blob([bannerFinal]).size <= MAX_SAFE_IMAGE_BYTES) {
         configPayload.bannerImg = bannerFinal;
       }
